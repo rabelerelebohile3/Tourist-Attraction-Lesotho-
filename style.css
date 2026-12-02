@@ -78,7 +78,7 @@ body {
     color: white;
 }
 
-@media screen and (max-width: 600px) {
+@media (max-width: 600px) {
     .home {
         padding: 80px 15px;
     }

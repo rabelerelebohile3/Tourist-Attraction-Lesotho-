@@ -53,10 +53,9 @@ function showPicture() {
         pictures[i].style.display = "none";
     }
 
-    if (pictures.length > 0) {
-        pictures[currentPicture].style.display = "block";
-        document.getElementById("photoNumber").textContent = "Picture " + (currentPicture + 1) + " of " + pictures.length;
-    }
+    pictures[currentPicture].style.display = "block";
+
+    document.getElementById("photoNumber").textContent = "Picture " + (currentPicture + 1) + " of " + pictures.length;
 }
 
 if (pictures.length > 0) {
@@ -99,13 +98,16 @@ if (bookingForm) {
         let destination = document.getElementById("destination").value;
         let people = document.getElementById("people").value;
 
-        if (name == "" || email == "" || phone == "" || date == "" || destination == "" || people < 1) {
+        if (name == "" || email == "" || phone == "" || date == "" || destination == "" || people < 1 || people > 50) {
             document.getElementById("message").textContent = "Please complete all fields correctly.";
         }
         else {
             let booking = name + ", " + email + ", " + phone + ", " + date + ", " + destination + ", " + people;
+
             localStorage.setItem("booking", booking);
+
             document.getElementById("message").textContent = "Thank you " + name + ". Your enquiry has been saved.";
+
             bookingForm.reset();
         }
     });
@@ -118,6 +120,8 @@ if (contactForm) {
         event.preventDefault();
 
         document.getElementById("contactMessage").textContent = "Thank you. Your message has been received.";
+
         contactForm.reset();
     });
-}                                             
+}
+
